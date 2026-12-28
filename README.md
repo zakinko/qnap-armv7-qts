@@ -16,12 +16,15 @@ firmware from QNAP and throw it away after the run.
 
 ## Models
 
-| Model | QTS |
-|---|---|
-| TS-131K, TS-231K, TS-431K | 5.2 |
-| TS-131P, TS-231P, TS-431P | 5.2 |
+| Model | QTS | What the test does |
+|---|---|---|
+| TS-131K, TS-231K, TS-431K | 5.2 | opens the firmware and checks its sums, no more yet |
+| TS-131P, TS-231P, TS-431P | 5.2 | opens the firmware and checks its sums, no more yet |
 
 Not started yet. They share one firmware file of QNAP.
+
+The tests run after a change, and once a week with the newest firmware and the
+newest packages of Alpine.
 
 ## Licence
 

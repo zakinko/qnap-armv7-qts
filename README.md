@@ -1,18 +1,28 @@
 # qnap-armv7-qts
 
-QNAP の QTS を Alpine Linux の土台で動かす firmware のうち、ARMv7 (Annapurna Alpine) の機種の分。
-系統の名前は Alpine の architecture の名前に合わせている。
+QTS with Alpine Linux (musl) in place of its base system, for QNAP models with
+an ARMv7 CPU (Annapurna Alpine). It is not a QNAP product, and QNAP has nothing to do with it.
+The architectures are named as Alpine names them.
 
-どの系統にも使う物 (gcompat と musl へのパッチ、Alpine のプログラムを入れる
-スクリプト、試験) は qts-alpine に置く。ここに置くのは、この系統だけの物
-(機種ごとの設定、カーネル、起動の手順、試験の結果) に限る。
+This is work in progress. There is nothing to install yet.
 
-QNAP の file、できたイメージ、鍵は入れない。
+What all architectures share (the patches for musl and gcompat, the scripts that
+put the image together, the tests) is in
+[qts-alpine-ci](https://github.com/zakinko/qts-alpine-ci). This repository is for
+what only these models need.
 
-## 対象
+No file of QNAP, no image and no key is in here. The tests download the official
+firmware from QNAP and throw it away after the run.
 
-- TS-131K、TS-231K、TS-431K (QTS 5.2)
-- TS-131P、TS-231P、TS-431P (QTS 5.2、同じ firmware の file)
+## Models
 
-これから始める。カーネルと rootfs は全機種で共通で、機種の違いは u-boot に付いた
-device tree に在る。u-boot には触らない。
+| Model | QTS |
+|---|---|
+| TS-131K, TS-231K, TS-431K | 5.2 |
+| TS-131P, TS-231P, TS-431P | 5.2 |
+
+Not started yet. They share one firmware file of QNAP.
+
+## Licence
+
+BSD, see [LICENSE](LICENSE).

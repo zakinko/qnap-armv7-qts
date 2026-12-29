@@ -1,0 +1,14 @@
+# TS-431K, for the scripts of QTS 5.2.  The same firmware is for the TS-131P,
+# 231P, 431P, 131K and 231K; they differ in the file that conf names.
+
+conf=model_QY422_QY440_12_10.conf
+
+# In place of what the kernel of the firmware has: its memory for a crash log is
+# not there, and neither are message signalled interrupts.
+cmdline='pci=nomsi console=ttyS0,115200 root=/dev/ram zswap.enabled=0 zswap.compressor=lz4'
+
+# board DIR: the device tree for run.py
+board()
+{
+	python3 -I ci/model/mkdts.py | dtc -q -I dts -O dtb -o "$1/v.dtb" -
+}

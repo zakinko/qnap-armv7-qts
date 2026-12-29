@@ -18,10 +18,11 @@ firmware from QNAP and throw it away after the run.
 
 | Model | QTS | What the test does |
 |---|---|---|
-| TS-131K, TS-231K, TS-431K | 5.2 | opens the firmware and checks its sums, no more yet |
+| TS-131K, TS-231K, TS-431K | 5.2 | build, first setup, update, https, SMB, NFS, signatures, LDAP, second start; not passed yet |
 | TS-131P, TS-231P, TS-431P | 5.2 | opens the firmware and checks its sums, no more yet |
 
-Not started yet. They share one firmware file of QNAP.
+They share one firmware file of QNAP. GitHub has no machine with this CPU for
+it, so QEMU emulates one, and a run takes hours.
 
 The tests run after a change, and once a week with the newest firmware and the
 newest packages of Alpine.
